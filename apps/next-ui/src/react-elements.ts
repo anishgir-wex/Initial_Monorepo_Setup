@@ -4,80 +4,44 @@
  * for use in Angular and other frameworks
  */
 
-import React from 'react';
-import ReactDOM from 'react-dom/client';
+import { createReactWebComponent } from './utils/createReactWebComponent';
+import { ReactButton } from './components/ReactButton';
 
-/**
- * Web Component Wrapper Utility
- * Converts any React component into a Web Component
- */
-type Options = {
-  observedAttributes?: string[];
-  mapProps?: (el: HTMLElement) => Record<string, any>;
-};
-
-export function createReactWebComponent(
-  ReactComponent: React.FC<any>,
-  options: Options = {}
-) {
-  return class ReactCustomElement extends HTMLElement {
-    private root?: ReactDOM.Root;
-
-    static get observedAttributes() {
-      return options.observedAttributes || [];
-    }
-
-    connectedCallback() {
-      if (!this.root) {
-        this.root = ReactDOM.createRoot(this);
-      }
-      this.render();
-    }
-
-    disconnectedCallback() {
-      this.root?.unmount();
-    }
-
-    attributeChangedCallback() {
-      this.render();
-    }
-
-    render() {
-      const props =
-        options.mapProps?.(this) ?? this.getPropsFromElement();
-
-      const element = React.createElement(ReactComponent, props);
-      this.root?.render(element);
-    }
-
-    private getPropsFromElement() {
-      const props: Record<string, any> = {};
-
-      Object.keys(this).forEach((key) => {
-        props[key] = (this as any)[key];
-      });
-
-      return props;
-    }
-  };
-}
+// Re-export the simple createReactWebComponent utility
+export { createReactWebComponent };
 
 /**
  * Register React components as web components
  * This function is called by Angular after loading this module
  */
 export function registerReactWebComponents() {
-  // Placeholder for future React web component registration
-  console.log('[React Web Components] No components to register yet');
+  if (typeof window === 'undefined') {
+    return false;
+  }
+
+  // Register ReactButton as a web component
+  if (!customElements.get('react-button')) {
+    const ReactButtonElement = createReactWebComponent(ReactButton, {
+      observedAttributes: ['label'],
+      mapProps: (el) => ({
+        label: el.getAttribute('label') || '',
+        onClick: () =>
+          el.dispatchEvent(
+            new CustomEvent('onClick', { bubbles: true })
+          ),
+      }),
+    });
+
+    customElements.define('react-button', ReactButtonElement);
+    console.log('[React Web Components] ✓ react-button registered');
+  }
   
   // Expose the module globally for fallback access from Angular
-  if (typeof window !== 'undefined') {
-    (window as any).__REACT_ELEMENTS_MODULE__ = {
-      registerReactWebComponents,
-      createReactWebComponent,
-    };
-    console.log('[React Web Components] Module exposed globally on window.__REACT_ELEMENTS_MODULE__');
-  }
+  (window as any).__REACT_ELEMENTS_MODULE__ = {
+    registerReactWebComponents,
+    createReactWebComponent,
+  };
+  console.log('[React Web Components] Module exposed globally on window.__REACT_ELEMENTS_MODULE__');
   
   return true;
 }

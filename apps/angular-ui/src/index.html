@@ -7,14 +7,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   
-  <!-- Load React and ReactDOM from CDN for Angular to use -->
-  <!-- These will be available when React app is loaded, but we provide fallback -->
+  <!-- Preconnect to CDN and Next.js API for faster loading -->
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="preconnect" href="http://localhost:3000" crossorigin>
+  <link rel="dns-prefetch" href="https://unpkg.com">
+  <link rel="dns-prefetch" href="http://localhost:3000">
+  
+  <!-- Preload React and ReactDOM from CDN - start loading immediately -->
+  <link rel="preload" href="https://unpkg.com/react@18.2.0/umd/react.development.js" as="script" crossorigin>
+  <link rel="preload" href="https://unpkg.com/react-dom@18.2.0/umd/react-dom.development.js" as="script" crossorigin>
+  
+  <!-- Load React and ReactDOM early - non-blocking -->
   <script>
-    // Wait for React to be available from Next.js app
-    // This is a fallback - ideally React should be loaded from the Next.js app
-    if (!window.React && !window.ReactDOM) {
-      console.log('Waiting for React to be loaded from Next.js app...');
-    }
+    (function() {
+      const REACT_VERSION = '18.2.0';
+      const CDN_BASE = 'https://unpkg.com';
+      
+      // Only load if not already available
+      if (!window.React || !window.ReactDOM) {
+        // Load React and ReactDOM in parallel, non-blocking
+        const scripts = [
+          { src: `${CDN_BASE}/react@${REACT_VERSION}/umd/react.development.js`, name: 'React' },
+          { src: `${CDN_BASE}/react-dom@${REACT_VERSION}/umd/react-dom.development.js`, name: 'ReactDOM' }
+        ];
+        
+        scripts.forEach(({ src, name }) => {
+          if (!document.querySelector(`script[src="${src}"]`)) {
+            const script = document.createElement('script');
+            script.src = src;
+            script.crossOrigin = 'anonymous';
+            script.async = true;
+            script.defer = false; // Load immediately, don't wait
+            document.head.appendChild(script);
+          }
+        });
+      }
+    })();
   </script>
 </head>
 <body>

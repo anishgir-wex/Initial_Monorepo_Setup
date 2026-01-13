@@ -16,9 +16,6 @@
         "main": "apps/angular-ui/src/main.ts",
         "tsConfig": "apps/angular-ui/tsconfig.app.json",
         "allowedCommonJsDependencies": ["@org/ui-components", "@angular/elements"],
-        "customWebpackConfig": {
-          "path": "apps/angular-ui/webpack.config.js"
-        },
         "inlineStyleLanguage": "scss",
         "assets": [
           {

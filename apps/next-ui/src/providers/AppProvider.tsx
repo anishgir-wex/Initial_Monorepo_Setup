@@ -5,11 +5,11 @@ import * as React from 'react';
 import * as ReactDOM from 'react-dom/client';
 // Import react-elements to ensure it loads and exposes the module globally
 // This allows Angular to access React components via fallback
-import '../react-elements';
+import { registerReactWebComponents } from '../react-elements';
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    // Expose React and ReactDOM globally for Angular
+    // Expose React and ReactDOM globally for Angular FIRST
     (window as any).React = React;
     (window as any).ReactDOM = {
       ...ReactDOM,
@@ -24,36 +24,32 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       },
     };
     
+    console.log('[Next.js] React and ReactDOM exposed globally');
+    
+    // Register React web components immediately
+    const registered = registerReactWebComponents();
+    
+    if (registered) {
+      console.log('[Next.js] ✓ React web components registered');
+      console.log('[Next.js] Available custom elements:', customElements.get('react-button') ? 'react-button ✓' : 'react-button ✗');
+    }
+    
     // Register React components globally for Angular to use
     if (typeof window !== 'undefined') {
       if (!(window as any).__REACT_COMPONENTS__) {
         (window as any).__REACT_COMPONENTS__ = {};
       }
       
-      // Also store in localStorage so Angular can access it (cross-origin)
-      try {
-        localStorage.setItem('__REACT_COMPONENTS_READY__', 'true');
-        // Store component names
-        const componentNames = Object.keys((window as any).__REACT_COMPONENTS__);
-        localStorage.setItem('__REACT_COMPONENT_NAMES__', JSON.stringify(componentNames));
-        console.log('[Next.js] React components exposed globally:', componentNames);
-      } catch (e) {
-        // localStorage might not be available
-        console.warn('[Next.js] Could not store component info in localStorage:', e);
-      }
-      
-      // Dispatch event
+      // Dispatch event to notify that React components are ready
       window.dispatchEvent(new CustomEvent('react-components-ready', {
         detail: { components: Object.keys((window as any).__REACT_COMPONENTS__) }
       }));
       
-      // Also try to register React web components if the module is available
-      // This helps with the fallback mechanism
-      if ((window as any).__REACT_ELEMENTS_MODULE__) {
-        const reactElements = (window as any).__REACT_ELEMENTS_MODULE__;
-        if (reactElements && reactElements.registerReactWebComponents) {
-          reactElements.registerReactWebComponents();
-        }
+      // Also store in sessionStorage so Angular can detect it
+      try {
+        sessionStorage.setItem('__REACT_COMPONENTS_READY__', 'true');
+      } catch (e) {
+        // Ignore if sessionStorage not available
       }
     }
   }, []);

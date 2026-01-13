@@ -1,5 +1,27 @@
 <main style="padding: 2rem;">
   <h1>{{ title }}</h1>
   
+  <div style="margin-top: 2rem; padding: 1rem; border: 1px solid #007bff; border-radius: 8px;">
+    <h2>React Component in Angular</h2>
+    <p>This React button component is rendered inside Angular as a Web Component:</p>
+    
+    @if (isReactComponentReady) {
+      <react-button label="Click Me from Angular!"></react-button>
+    } @else {
+      <div style="padding: 1rem; background-color: #fff3cd; border: 1px solid #ffc107; border-radius: 4px;">
+        <p><strong>⚠️ React Component Not Ready</strong></p>
+        <p>To use React components in Angular:</p>
+        <ol style="margin-left: 1.5rem; margin-top: 0.5rem;">
+          <li>Open <a href="http://localhost:3000" target="_blank">http://localhost:3000</a> in this browser tab</li>
+          <li>Wait for it to load completely</li>
+          <li>Come back to this tab and <strong>refresh the page</strong></li>
+        </ol>
+        <p style="margin-top: 0.5rem; font-size: 0.875rem; font-style: italic;">
+          This registers the React components in your browser context.
+        </p>
+      </div>
+    }
+  </div>
+  
   <router-outlet></router-outlet>
 </main>
