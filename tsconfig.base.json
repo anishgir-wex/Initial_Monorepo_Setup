@@ -2,10 +2,9 @@
   "compilerOptions": {
     "composite": true,
     "declarationMap": true,
-    "emitDeclarationOnly": true,
     "importHelpers": true,
     "isolatedModules": true,
-    "lib": ["es2022"],
+    "lib": ["es2022", "dom", "dom.iterable"],
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "noEmitOnError": true,
@@ -16,6 +15,12 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "es2022",
-    "customConditions": ["@org/source"]
+    "customConditions": ["@org/source"],
+    "paths": {
+      "@org/ui-components": ["packages/ui-components/src/index.ts"],
+      "@org/ui-components/react": ["packages/ui-components/src/react/index.ts"],
+      "@org/ui-components/angular": ["packages/ui-components/src/angular/index.ts"],
+      "@org/ui-components/angular/web-components": ["packages/ui-components/src/angular/web-components.ts"]
+    }
   }
 }

@@ -1,0 +1,19 @@
+{
+  "name": "@org/next-ui",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/next-ui/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "next dev",
+        "cwd": "apps/next-ui"
+      },
+      "configurations": {},
+      "continuous": true
+    }
+  }
+}
+

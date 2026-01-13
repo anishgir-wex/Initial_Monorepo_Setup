@@ -1,0 +1,26 @@
+#!/bin/bash
+# Direct script to run Angular dev server without npm
+# This avoids the uv_cwd error by not using npm at all
+
+cd /Users/w519852/Desktop/gf-ifcs-web
+
+# Load nvm
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+
+# Use Node.js v20
+nvm use 20 > /dev/null 2>&1
+
+# Clean up any existing processes
+lsof -ti:4200 | xargs kill -9 2>/dev/null
+pkill -9 -f "nx serve angular-ui" 2>/dev/null
+sleep 1
+
+# Reset Nx cache if there are lock issues
+if [ -f ".nx/cache/lock" ]; then
+    npx nx reset > /dev/null 2>&1
+fi
+
+# Run nx directly
+npx nx serve angular-ui
+

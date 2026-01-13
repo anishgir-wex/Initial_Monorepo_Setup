@@ -1,0 +1,13 @@
+# Add this to your ~/.zshrc or run it in your terminal
+# This fixes the terminal directory issue
+
+# Function to start Angular UI
+angular-dev() {
+    cd /Users/w519852/Desktop/gf-ifcs-web/apps/angular-ui 2>/dev/null || cd /Users/w519852/Desktop/gf-ifcs-web
+    bash /Users/w519852/Desktop/gf-ifcs-web/apps/angular-ui/dev
+}
+
+# Alias for quick access
+alias ang-dev='angular-dev'
+
+

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AngularUI</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  
+  <!-- Load React and ReactDOM from CDN for Angular to use -->
+  <!-- These will be available when React app is loaded, but we provide fallback -->
+  <script>
+    // Wait for React to be available from Next.js app
+    // This is a fallback - ideally React should be loaded from the Next.js app
+    if (!window.React && !window.ReactDOM) {
+      console.log('Waiting for React to be loaded from Next.js app...');
+    }
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

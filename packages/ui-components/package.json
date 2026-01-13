@@ -1,0 +1,38 @@
+{
+  "name": "@org/ui-components",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "@angular/core": "~21.0.0",
+    "@angular/common": "~21.0.0",
+    "@angular/elements": "~21.0.0"
+  },
+  "devDependencies": {
+    "@angular/elements": "~21.0.8",
+    "@angular/core": "~21.0.8",
+    "@angular/common": "~21.0.8",
+    "@types/node": "20.19.9"
+  },
+  "exports": {
+    ".": {
+      "import": "./src/index.ts",
+      "types": "./src/index.ts"
+    },
+    "./react": {
+      "import": "./src/react/index.ts",
+      "types": "./src/react/index.ts"
+    },
+    "./angular": {
+      "import": "./src/angular/index.ts",
+      "types": "./src/angular/index.ts"
+    },
+    "./angular/web-components": {
+      "import": "./src/angular/web-components.ts",
+      "types": "./src/angular/web-components.ts"
+    }
+  }
+}
+
