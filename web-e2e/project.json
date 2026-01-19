@@ -1,0 +1,11 @@
+{
+  "name": "@org/web-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "web-e2e/src",
+  "projectType": "application",
+  "tags": ["e2e"],
+  "implicitDependencies": ["@org/web"],
+  "targets": {}
+}
+
+
